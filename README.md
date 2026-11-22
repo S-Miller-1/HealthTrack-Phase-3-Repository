@@ -82,3 +82,19 @@ The Dashboard Development assignment is integrated with Phase 3 using the same S
 After completing the setup above, run **`python -m uvicorn dashboard.run:app --reload`** instead of `app.main:app`. Open **http://127.0.0.1:8000/dashboard/** for the monitoring page; `/docs` remains the API guide. Log in with an existing demo patient, nurse or clinician account and add fictional readings through the Swagger endpoints to watch updates. No real patient data or medical devices are supported. To populate the dashboard with an illustrative timeline after running the original demo seed, run **`python -m scripts.seed_dashboard`** once. These records are fictional.
 
 Dashboard deliverables: [`docs/dashboard_ui_design.md`](docs/dashboard_ui_design.md), [`docs/dashboard_user_guide.md`](docs/dashboard_user_guide.md), [`docs/dashboard_testing.md`](docs/dashboard_testing.md), implementation in `dashboard/`, and tests in `tests/test_dashboard_monitor.py`. Run `python -m pytest tests/test_dashboard_monitor.py -v` to check the monitor logic. Browser performance/latency evidence must be measured locally, not assumed.
+
+
+## Risk Assessment System (MSCS-699 Capstone)
+
+Added explainable risk scores, synthetic-data-only forecasts, consent-protected
+patient risk history, reports and risk charts in the existing dashboard. The
+new endpoints appear in Swagger. Read [the integration guide](docs/risk_integration.md),
+[model validation](docs/risk_model_validation.md), [testing report](docs/risk_testing.md)
+and [submission checklist](GITHUB_AND_COURSE_SUBMISSION.md).
+
+Install the new database schema with `python -m alembic upgrade head`, then run
+`python -m pytest -q` and start the combined API/dashboard with
+`python -m uvicorn dashboard.run:app --reload`.
+
+**Educational prototype only:** Demonstration thresholds and predictions are not
+clinically validated or suitable for real patient information or treatment.

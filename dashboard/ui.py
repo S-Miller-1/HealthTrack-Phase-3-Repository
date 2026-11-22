@@ -56,6 +56,17 @@ dashboard.layout = html.Div([
         dcc.Graph(id="pulse-graph", figure=empty_chart("Pulse trend"), config={"displayModeBar":False}),
         dcc.Graph(id="activity-graph", figure=empty_chart("Daily steps"), config={"displayModeBar":False}),
     ], className="charts"),
+    html.Section([
+        dcc.Store(id="risk-refresh"), dcc.Download(id="risk-download"),
+        html.H2("Risk Assessment & History"),
+        html.Div([html.Button("Generate Assessment", id="risk-generate", n_clicks=0, className="primary"),
+                  html.Button("Download Risk CSV", id="risk-export", n_clicks=0)]),
+        html.P(id="risk-status",role="status"),
+        html.Div(id="risk-overview", className="risk-overview"),
+        dcc.Graph(id="risk-trend",figure=empty_chart("Historical risk scores"),
+                  config={"displayModeBar":False}),
+        html.Small("Rule scores and synthetic forecasts are not clinical decisions.")
+    ],className="risk-panel"),
     dcc.Interval(id="fallback", interval=10000, n_intervals=0),
     html.Footer("Training demonstration only. Thresholds are illustrative and are not medical advice.")
 ], className="page")
@@ -150,3 +161,6 @@ def render(data, selected_patient, auth):
             latest["pulse"] if latest else "—",activity["steps"] if activity else "—",
             activity["active_minutes"] if activity else "—",status,
             "alert "+severity,p,q,a,"Last checked: "+data["updated_at"])
+
+from dashboard.risk_callbacks import register_risk_callbacks
+register_risk_callbacks(dashboard)

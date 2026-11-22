@@ -128,6 +128,9 @@ def create_vital(patient_id: int, data: schemas.VitalCreate, db: Session = Depen
     if data.source == 'device':
         raise HTTPException(422, 'Device integration requires a validated device registry (future phase)')
     result = crud.create(db, VitalSigns, {'patient_id': patient_id, **data.model_dump()})
+    # Save a demonstration risk assessment after a new vital reading.
+    from .risk_service import assess_patient
+    assess_patient(db, patient_id)
     audit(db, user, 'create', 'vital_signs')
     return result
 
@@ -221,3 +224,7 @@ def delete_activity(activity_id: int, db: Session = Depends(get_db), user: User 
         raise HTTPException(403, 'Only the owning patient can delete activities')
     crud.delete(db, obj)
     audit(db, user, 'delete', 'activity_data')
+
+# Risk assessment endpoints (use the existing authorization and consent checks).
+from .risk_router import router as risk_router
+app.include_router(risk_router)
