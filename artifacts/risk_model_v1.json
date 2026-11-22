@@ -1,0 +1,56 @@
+{
+  "model_version": "synthetic-next-reading-1.0.0",
+  "feature_names": [
+    "systolic_mean5",
+    "diastolic_mean5",
+    "pulse_mean5",
+    "systolic_last",
+    "diastolic_last",
+    "systolic_slope4",
+    "diastolic_slope4",
+    "systolic_max5",
+    "diastolic_max5",
+    "elevated_count5"
+  ],
+  "mean": [
+    135.66169230769248,
+    84.14130769230776,
+    76.0841538461537,
+    136.25326923076923,
+    84.29307692307692,
+    0.3328365384615385,
+    0.09581730769230769,
+    144.2630769230769,
+    89.59307692307692,
+    2.943076923076923
+  ],
+  "scale": [
+    19.104977448035385,
+    10.918783454950198,
+    11.825268693295698,
+    21.247621787386578,
+    12.247569231117073,
+    3.196839805575354,
+    1.965817090170939,
+    19.99366299014046,
+    11.30796988147019,
+    2.02090758215741
+  ],
+  "coefficients": [
+    0.07432299865694832,
+    -0.18631627899644587,
+    0.0211231612705773,
+    1.122099277511777,
+    0.8775009144290797,
+    0.07098022059300013,
+    -0.11876781368295461,
+    -0.2097475571846946,
+    0.005523879710450919,
+    1.2965017306165394
+  ],
+  "intercept": 0.7903288376555024,
+  "training_purpose": "Demo-only prediction of next reading above illustrative 140/90 band",
+  "data_origin": "Deterministically generated synthetic trajectories; not medical records",
+  "training_seed": 699,
+  "n_training_patients": 520
+}

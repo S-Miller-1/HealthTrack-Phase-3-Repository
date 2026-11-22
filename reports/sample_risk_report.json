@@ -1,0 +1,111 @@
+{
+  "patient_name": "Sample Patient (fictional)",
+  "patient_id": "DEMO-001",
+  "report_generated": "2026-11-22T14:00:00+00:00",
+  "demonstration_only": true,
+  "assessment": {
+    "score": 34,
+    "level": "moderate",
+    "color": "#B7791F",
+    "factors": [
+      {
+        "code": "systolic_band",
+        "metric": "systolic_mmHg",
+        "value": 133,
+        "points": 16,
+        "explanation": "Current systolic reading fell in a demonstration scoring band."
+      },
+      {
+        "code": "diastolic_band",
+        "metric": "diastolic_mmHg",
+        "value": 85,
+        "points": 8,
+        "explanation": "Current diastolic reading fell in a demonstration scoring band."
+      },
+      {
+        "code": "repeated_elevation",
+        "metric": "elevated_readings_last_5",
+        "value": 3,
+        "points": 10,
+        "explanation": "At least 3 of the last 5 available readings were elevated."
+      }
+    ],
+    "recommendations": [
+      "System-generated suggestion: Review the reading trend and confirm the measurement process at the next care-team check-in.",
+      "System-generated suggestion: Review repeated higher measurements together rather than interpreting a single reading alone."
+    ],
+    "rules_version": "rules-1.0.0",
+    "trend": {
+      "direction": "decreasing",
+      "points": [
+        {
+          "at": "2026-11-02T12:00:00+00:00",
+          "score": 0,
+          "level": "low"
+        },
+        {
+          "at": "2026-11-03T12:00:00+00:00",
+          "score": 8,
+          "level": "low"
+        },
+        {
+          "at": "2026-11-04T12:00:00+00:00",
+          "score": 16,
+          "level": "low"
+        },
+        {
+          "at": "2026-11-05T12:00:00+00:00",
+          "score": 24,
+          "level": "low"
+        },
+        {
+          "at": "2026-11-06T12:00:00+00:00",
+          "score": 31,
+          "level": "moderate"
+        },
+        {
+          "at": "2026-11-07T12:00:00+00:00",
+          "score": 52,
+          "level": "high"
+        },
+        {
+          "at": "2026-11-08T12:00:00+00:00",
+          "score": 52,
+          "level": "high"
+        },
+        {
+          "at": "2026-11-09T12:00:00+00:00",
+          "score": 62,
+          "level": "high"
+        },
+        {
+          "at": "2026-11-10T12:00:00+00:00",
+          "score": 55,
+          "level": "high"
+        },
+        {
+          "at": "2026-11-11T12:00:00+00:00",
+          "score": 55,
+          "level": "high"
+        },
+        {
+          "at": "2026-11-12T12:00:00+00:00",
+          "score": 34,
+          "level": "moderate"
+        },
+        {
+          "at": "2026-11-13T12:00:00+00:00",
+          "score": 34,
+          "level": "moderate"
+        }
+      ]
+    },
+    "prediction": {
+      "probability": 0.6362,
+      "status": "synthetic_demo_prediction",
+      "model_version": "synthetic-next-reading-1.0.0",
+      "target": "next-recorded-reading at or above illustrative 140/90 band",
+      "note": "Synthetic-data validation only; not a clinically calibrated probability."
+    }
+  }
+}
