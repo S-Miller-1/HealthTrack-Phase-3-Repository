@@ -1,0 +1,3 @@
+assessment_id,date,score,risk_level,trend,factors,system_generated_suggestions
+1,2026-11-22T15:20:52.580420,45,moderate,decreasing,systolic_band: 25; diastolic_band: 20,System-generated suggestion: Review the reading trend and confirm the measurement process at the next care-team check-in.
+2,2026-11-22T15:22:30.104072,45,moderate,decreasing,systolic_band: 25; diastolic_band: 20,System-generated suggestion: Review the reading trend and confirm the measurement process at the next care-team check-in.
