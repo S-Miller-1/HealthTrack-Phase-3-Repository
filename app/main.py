@@ -131,6 +131,8 @@ def create_vital(patient_id: int, data: schemas.VitalCreate, db: Session = Depen
     # Save a demonstration risk assessment after a new vital reading.
     from .risk_service import assess_patient
     assess_patient(db, patient_id)
+    from .alerts import record_alert
+    record_alert(db, result)
     audit(db, user, 'create', 'vital_signs')
     return result
 
@@ -228,3 +230,6 @@ def delete_activity(activity_id: int, db: Session = Depends(get_db), user: User 
 # Risk assessment endpoints (use the existing authorization and consent checks).
 from .risk_router import router as risk_router
 app.include_router(risk_router)
+
+from .alerts import router as alerts_router
+app.include_router(alerts_router)

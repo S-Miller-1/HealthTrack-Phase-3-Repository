@@ -1,4 +1,4 @@
-# HealthTrack – Phase 3: Database and API
+# HealthTrack – Final Capstone Release Candidate
 
 **Shawn Miller | MSCS-699-B01 | University of the Cumberlands**  
 **Instructor: Michael Solomon | November 2026**
@@ -98,3 +98,6 @@ Install the new database schema with `python -m alembic upgrade head`, then run
 
 **Educational prototype only:** Demonstration thresholds and predictions are not
 clinically validated or suitable for real patient information or treatment.
+
+## Final capstone release candidate
+Persistent demonstration alerts are available through Swagger at `/patients/{patient_id}/alerts` and `/alerts/{alert_id}/{action}`. Assigned staff can acknowledge, escalate and resolve alerts. Dashboard charts retain the existing illustrative severity display; alert lifecycle controls are API-only. See [deployment](docs/Final_Deployment_Guide.md), [maintenance](docs/Final_Maintenance_Guide.md), [handover](docs/Final_Handover_Guide.md) and [testing](docs/Final_Testing_Results.md). Final validation and human acceptance are pending. This is not a clinical production system.
