@@ -67,6 +67,14 @@ dashboard.layout = html.Div([
                   config={"displayModeBar":False}),
         html.Small("Rule scores and synthetic forecasts are not clinical decisions.")
     ],className="risk-panel"),
+    html.Section([
+        html.H2("Alert management"),
+        dcc.Dropdown(id="managed-alert", options=[], placeholder="Select an alert"),
+        dcc.Dropdown(id="alert-action", options=[{"label": a.title(), "value": a} for a in ("acknowledge", "escalate", "resolve")], placeholder="Select an action"),
+        html.Button("Apply action", id="alert-apply", n_clicks=0),
+        html.Div(id="managed-alert-status", role="status"),
+        html.Div(id="managed-alert-list")
+    ], className="risk-panel"),
     dcc.Interval(id="fallback", interval=10000, n_intervals=0),
     html.Footer("Training demonstration only. Thresholds are illustrative and are not medical advice.")
 ], className="page")
@@ -164,3 +172,31 @@ def render(data, selected_patient, auth):
 
 from dashboard.risk_callbacks import register_risk_callbacks
 register_risk_callbacks(dashboard)
+
+@dashboard.callback(Output("managed-alert", "options"), Output("managed-alert-list", "children"),
+                    Output("managed-alert-status", "children"),
+                    Input("fallback", "n_intervals"), Input("auth", "data"), Input("patient", "value"),
+                    Input("alert-apply", "n_clicks"), State("managed-alert", "value"), State("alert-action", "value"))
+def manage_alerts(tick, auth, patient_id, clicks, alert_id, action):
+    from dash import ctx
+    from fastapi import HTTPException
+    from app.alerts import list_alerts, transition
+    if not auth or not patient_id:
+        return [], [], "Sign in to view alerts."
+    with SessionLocal() as db:
+        try:
+            user = current_user(token=auth["token"], db=db)
+            rows = list_alerts(int(patient_id), db, user)
+            message = "Assigned staff can manage alerts; patients can view their alerts."
+            if ctx.triggered_id == "alert-apply" and alert_id and action:
+                if not any(row["id"] == alert_id for row in rows):
+                    return [], [], "Select an alert for the current patient."
+                transition(alert_id, action, db, user)
+                rows = list_alerts(int(patient_id), db, user)
+                message = "Alert updated."
+            options = [{"label": f'#{r["id"]} | {r["severity"]} | {r["status"]}', "value": r["id"]} for r in rows]
+            return options, html.Ul([html.Li(o["label"]) for o in options]), message
+        except HTTPException as exc:
+            return [], [], str(exc.detail)
+        except Exception:
+            return [], [], "Alert service unavailable."

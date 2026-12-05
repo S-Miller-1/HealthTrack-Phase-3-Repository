@@ -1,0 +1,6 @@
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial, Create only the original Phase 3 tables.
+INFO  [alembic.runtime.migration] Running upgrade 0001_initial -> 0002_activity_lookup, Add day-level lookup index to support activity-date reporting.
+INFO  [alembic.runtime.migration] Running upgrade 0002_activity_lookup -> 0004_risk_assessments, Create or adopt the risk assessment table without losing demo records.
+INFO  [alembic.runtime.migration] Running upgrade 0004_risk_assessments -> 0005_alerts, Add persistent alert records.

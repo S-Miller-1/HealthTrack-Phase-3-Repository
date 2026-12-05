@@ -4,6 +4,7 @@ from sqlalchemy import engine_from_config, pool
 from app.database import Base
 from app import models  # noqa: F401
 from app import risk_models  # noqa: F401 - register risk assessment schema
+from app import alerts  # register alert schema
 import os
 
 config = context.config

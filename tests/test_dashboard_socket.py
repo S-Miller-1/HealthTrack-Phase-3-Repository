@@ -2,7 +2,7 @@
 from datetime import datetime, timezone
 from starlette.websockets import WebSocketDisconnect
 from app.models import VitalSigns
-import dashboard.run  # register WebSocket route on the existing FastAPI app
+import dashboard.socket  # register WebSocket route on the existing FastAPI app
 
 def test_authorized_websocket_stream(demo):
     pid = demo["patient_id"]
