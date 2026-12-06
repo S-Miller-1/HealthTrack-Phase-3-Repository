@@ -8,6 +8,6 @@
 | API, charts and CSV/JSON reports | app/risk_router.py, dashboard/risk_callbacks.py |
 | Model evaluation | risk_model_validation.md |
 | Testing | risk_testing.md, tests/test_risk_assessment.py |
-| Reports and integration | risk_report_template.md, risk_integration.md, reports/ |
+| Reports and integration | risk_integration.md, reports/ |
 
 The integrated implementation passed the final regression. Manual risk reporting and CSV exports were verified. Synthetic validation does not establish clinical reliability. See Final_Testing_Results.md for final evidence.
