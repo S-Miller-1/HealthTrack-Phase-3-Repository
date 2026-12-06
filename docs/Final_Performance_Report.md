@@ -1,5 +1,7 @@
 # Performance results
 
+The following results compare local benchmarks taken before and after performance changes.
+
 | Metric | Before | After | Reduction |
 |---|---:|---:|---:|
 | Model loading mean | 0.10428 ms | 0.006309 ms | 93.95% |
@@ -9,6 +11,6 @@
 | Public asset size | 3744 bytes | 1584 bytes | 57.69% |
 | Single-concurrency vitals HTTP median | 11.386 ms | 5.773 ms | 49.30% |
 
-Changes include SQLite WAL and busy timeout, bounded model caching, selective JSON decoding, public asset compression and deferred charts. Other responses use no-store. All 12 performance tests passed.
+The changes included SQLite WAL mode and a busy timeout, bounded model caching, selective JSON decoding, compression of public assets and deferred chart rendering. Other responses use the no-store cache policy. All 12 performance tests passed.
 
-These are earlier local synthetic benchmarks, not measurements of the final patched build. Browser benchmarks preceded alert integration. Concurrent latency varies; production scalability is unverified. Raw results are in performance_*.json.
+These benchmarks used local synthetic data and were recorded before the final patched build. The browser measurements also preceded alert integration. They show improvements under the tested conditions, but do not establish production capacity or scalability. The raw benchmark results are saved in the performance_*.json files in this folder.
