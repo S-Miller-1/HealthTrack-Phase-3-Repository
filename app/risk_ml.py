@@ -3,6 +3,7 @@ from __future__ import annotations
 from datetime import timezone
 from pathlib import Path
 import json, math
+from functools import lru_cache
 from .risk_engine import Reading
 
 MODEL_FILE = Path(__file__).resolve().parents[1]/'artifacts'/'risk_model_v1.json'
@@ -46,7 +47,22 @@ def predict(readings: list[Reading], model: dict) -> dict:
             'note':'Synthetic-data validation only; not a clinically calibrated probability.'}
 
 
+@lru_cache(maxsize=4)
+def _cached_model(path, modified_ns, size):
+    return load_model(path)
+
+
+def get_cached_model(path=None):
+    path = Path(path) if path is not None else MODEL_FILE
+    try:
+        info = path.stat()
+    except FileNotFoundError:
+        return None
+
+    return _cached_model(path, info.st_mtime_ns, info.st_size)
+
+
 def predictor(readings: list[Reading]):
-    model=load_model()
+    model=get_cached_model()
     return (predict(readings,model) if model is not None else
             {'probability':None,'status':'model_unavailable','model_version':None})

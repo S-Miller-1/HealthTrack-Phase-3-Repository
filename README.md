@@ -101,3 +101,6 @@ clinically validated or suitable for real patient information or treatment.
 
 ## Final capstone release candidate
 Persistent demonstration alerts are available through Swagger at `/patients/{patient_id}/alerts` and `/alerts/{alert_id}/{action}`. Assigned staff can acknowledge, escalate and resolve alerts. Dashboard charts retain the existing illustrative severity display; an alert management panel exposes the same authorized lifecycle operations. See [deployment](docs/Final_Deployment_Guide.md), [maintenance](docs/Final_Maintenance_Guide.md), [handover](docs/Final_Handover_Guide.md) and [testing](docs/Final_Testing_Results.md). 54 automated tests passed locally; fresh SQLite migration succeeded. Dash browser validation and human acceptance remain pending. This is not a clinical production system.
+
+## Integrated capstone verification
+The performance branch passed 66 tests on Windows (51.02 s), including 12 performance tests, with successful migration and dashboard smoke checks. See [final testing](docs/Final_Testing_Results.md), [performance evidence](docs/Final_Performance_Report.md), and `evidence/final_acceptance/`. The final logout cleanup requires regression and focused browser validation before release. Local fictional-data educational use only.

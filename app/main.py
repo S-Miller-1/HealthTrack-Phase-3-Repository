@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from .database import get_db
 from .models import User, Patient, PatientAssignment, VitalSigns, ActivityData, AuditEvent
 from . import crud, schemas
+from .performance import PUBLIC_ASSETS, PublicAssetCompression
 from .security import current_user, require_admin, require_patient_access, verify_password, make_token
 
 logging.basicConfig(level=logging.INFO, format='%(levelname)s %(name)s %(message)s')
@@ -15,11 +16,25 @@ logger = logging.getLogger('healthtrack.api')
 app = FastAPI(title='HealthTrack Phase 3 API', version='0.3.0',
               description='Educational hypertension monitoring prototype. Not for real patient data or clinical decision-making.')
 
+app.add_middleware(PublicAssetCompression)
+
 @app.middleware('http')
 async def request_id(request: Request, call_next):
     correlation_id = str(uuid.uuid4())
     response = await call_next(request)
     response.headers['X-Correlation-ID'] = correlation_id
+
+    if (
+        request.method in {"GET", "HEAD"}
+        and request.url.path in PUBLIC_ASSETS
+        and response.status_code in {200, 304}
+        and "set-cookie" not in response.headers
+    ):
+        response.headers["Cache-Control"] = "public, max-age=300"
+        response.headers.add_vary_header("Accept-Encoding")
+    else:
+        response.headers["Cache-Control"] = "no-store"
+
     return response
 
 @app.exception_handler(crud.DuplicateRecord)

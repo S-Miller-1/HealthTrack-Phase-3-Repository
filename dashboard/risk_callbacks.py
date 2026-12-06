@@ -1,6 +1,6 @@
 """Dash visual and CSV-download extension for authorized HealthTrack charts."""
 import csv, io
-from dash import Input, Output, State, dcc, html
+from dash import Input, Output, State, dcc, html, ctx
 import plotly.graph_objects as go
 from app.database import SessionLocal
 from app.security import current_user
@@ -11,9 +11,11 @@ from app.risk_service import assess_patient, risk_history
 
 def register_risk_callbacks(dashboard):
     @dashboard.callback(Output('risk-refresh','data'),Output('risk-status','children'),
-                        Input('risk-generate','n_clicks'),State('auth','data'),State('patient','value'),
+                        Input('risk-generate','n_clicks'),Input('auth','data'),Input('patient','value'),
                         prevent_initial_call=True)
     def generate(_clicks,auth,patient_id):
+        if ctx.triggered_id != 'risk-generate':
+            return None, ''
         if not auth or not patient_id:
             return None,'Sign in and select a patient first.'
         try:

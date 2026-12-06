@@ -27,10 +27,19 @@ def snapshot(db: Session, user, patient_id: int) -> dict:
         raise ValueError("Patient not found")
     require_patient_access(db, user, patient)
     # Most recent readings by time, then reverse for correctly ordered trend plots.
-    vitals = list(reversed(db.query(VitalSigns).filter_by(patient_id=patient_id)
+    vitals = list(reversed(db.query(
+                               VitalSigns.systolic,
+                               VitalSigns.diastolic,
+                               VitalSigns.pulse,
+                               VitalSigns.measured_at
+                           ).filter(VitalSigns.patient_id == patient_id)
                            .order_by(VitalSigns.measured_at.desc(), VitalSigns.id.desc())
                            .limit(60).all()))
-    activities = list(reversed(db.query(ActivityData).filter_by(patient_id=patient_id)
+    activities = list(reversed(db.query(
+                                  ActivityData.activity_date,
+                                  ActivityData.steps,
+                                  ActivityData.active_minutes
+                              ).filter(ActivityData.patient_id == patient_id)
                               .order_by(ActivityData.activity_date.desc()).limit(14).all()))
     last = vitals[-1] if vitals else None
     severity = classify(last.systolic, last.diastolic, last.pulse) if last else "unknown"

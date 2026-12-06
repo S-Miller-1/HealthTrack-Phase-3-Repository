@@ -1,0 +1,288 @@
+{
+  "label": "after",
+  "git_head": "54a92997380b91077fbe6ce035bc3bdb4e05d2f6",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.10",
+  "patients": 10,
+  "vital_rows": 50000,
+  "activity_rows": 5000,
+  "results": [
+    {
+      "case": "vitals",
+      "concurrency": 1,
+      "requests": 120,
+      "successful": 120,
+      "errors": 0,
+      "error_types": [],
+      "response": {
+        "median_ms": 5.773,
+        "p95_ms": 6.567,
+        "max_ms": 42.948
+      },
+      "headers_received_ttfb_proxy": {
+        "median_ms": 5.669,
+        "p95_ms": 6.457,
+        "max_ms": 42.783
+      },
+      "median_decoded_body_bytes": 8301.0,
+      "successful_requests_per_second": 125.87,
+      "server_cpu_seconds": 0.484,
+      "server_mean_cpu_percent_one_core": 50.81,
+      "server_peak_sampled_rss_mib": 112.07
+    },
+    {
+      "case": "vitals",
+      "concurrency": 12,
+      "requests": 120,
+      "successful": 120,
+      "errors": 0,
+      "error_types": [],
+      "response": {
+        "median_ms": 9.151,
+        "p95_ms": 402.068,
+        "max_ms": 776.812
+      },
+      "headers_received_ttfb_proxy": {
+        "median_ms": 8.909,
+        "p95_ms": 401.933,
+        "max_ms": 776.634
+      },
+      "median_decoded_body_bytes": 8301.0,
+      "successful_requests_per_second": 109.05,
+      "server_cpu_seconds": 0.547,
+      "server_mean_cpu_percent_one_core": 49.7,
+      "server_peak_sampled_rss_mib": 116.33
+    },
+    {
+      "case": "activities",
+      "concurrency": 1,
+      "requests": 120,
+      "successful": 120,
+      "errors": 0,
+      "error_types": [],
+      "response": {
+        "median_ms": 5.614,
+        "p95_ms": 6.177,
+        "max_ms": 22.389
+      },
+      "headers_received_ttfb_proxy": {
+        "median_ms": 5.508,
+        "p95_ms": 6.056,
+        "max_ms": 22.242
+      },
+      "median_decoded_body_bytes": 4451.0,
+      "successful_requests_per_second": 133.47,
+      "server_cpu_seconds": 0.422,
+      "server_mean_cpu_percent_one_core": 46.92,
+      "server_peak_sampled_rss_mib": 116.34
+    },
+    {
+      "case": "activities",
+      "concurrency": 12,
+      "requests": 120,
+      "successful": 120,
+      "errors": 0,
+      "error_types": [],
+      "response": {
+        "median_ms": 8.154,
+        "p95_ms": 333.968,
+        "max_ms": 786.767
+      },
+      "headers_received_ttfb_proxy": {
+        "median_ms": 8.032,
+        "p95_ms": 333.863,
+        "max_ms": 786.597
+      },
+      "median_decoded_body_bytes": 4451.0,
+      "successful_requests_per_second": 111.61,
+      "server_cpu_seconds": 0.781,
+      "server_mean_cpu_percent_one_core": 72.67,
+      "server_peak_sampled_rss_mib": 116.41
+    },
+    {
+      "case": "dashboard_html",
+      "concurrency": 1,
+      "requests": 60,
+      "successful": 60,
+      "errors": 0,
+      "error_types": [],
+      "response": {
+        "median_ms": 1.814,
+        "p95_ms": 2.031,
+        "max_ms": 22.378
+      },
+      "headers_received_ttfb_proxy": {
+        "median_ms": 1.65,
+        "p95_ms": 1.848,
+        "max_ms": 22.142
+      },
+      "median_decoded_body_bytes": 4903.0,
+      "successful_requests_per_second": 177.37,
+      "server_cpu_seconds": 0.141,
+      "server_mean_cpu_percent_one_core": 41.57,
+      "server_peak_sampled_rss_mib": 116.42
+    },
+    {
+      "case": "dashboard_html",
+      "concurrency": 12,
+      "requests": 60,
+      "successful": 60,
+      "errors": 0,
+      "error_types": [],
+      "response": {
+        "median_ms": 21.937,
+        "p95_ms": 25.135,
+        "max_ms": 26.249
+      },
+      "headers_received_ttfb_proxy": {
+        "median_ms": 18.645,
+        "p95_ms": 22.003,
+        "max_ms": 23.731
+      },
+      "median_decoded_body_bytes": 4903.0,
+      "successful_requests_per_second": 193.03,
+      "server_cpu_seconds": 0.125,
+      "server_mean_cpu_percent_one_core": 40.21,
+      "server_peak_sampled_rss_mib": 116.51
+    },
+    {
+      "case": "dashboard_layout",
+      "concurrency": 1,
+      "requests": 60,
+      "successful": 60,
+      "errors": 0,
+      "error_types": [],
+      "response": {
+        "median_ms": 1.808,
+        "p95_ms": 1.983,
+        "max_ms": 19.109
+      },
+      "headers_received_ttfb_proxy": {
+        "median_ms": 1.608,
+        "p95_ms": 1.758,
+        "max_ms": 18.945
+      },
+      "median_decoded_body_bytes": 6521.0,
+      "successful_requests_per_second": 183.27,
+      "server_cpu_seconds": 0.109,
+      "server_mean_cpu_percent_one_core": 33.41,
+      "server_peak_sampled_rss_mib": 116.57
+    },
+    {
+      "case": "dashboard_layout",
+      "concurrency": 12,
+      "requests": 60,
+      "successful": 60,
+      "errors": 0,
+      "error_types": [],
+      "response": {
+        "median_ms": 20.2,
+        "p95_ms": 22.421,
+        "max_ms": 23.091
+      },
+      "headers_received_ttfb_proxy": {
+        "median_ms": 16.486,
+        "p95_ms": 18.838,
+        "max_ms": 19.958
+      },
+      "median_decoded_body_bytes": 6521.0,
+      "successful_requests_per_second": 194.7,
+      "server_cpu_seconds": 0.094,
+      "server_mean_cpu_percent_one_core": 30.42,
+      "server_peak_sampled_rss_mib": 117.4
+    },
+    {
+      "case": "dashboard_css",
+      "concurrency": 1,
+      "requests": 60,
+      "successful": 60,
+      "errors": 0,
+      "error_types": [],
+      "response": {
+        "median_ms": 2.119,
+        "p95_ms": 2.333,
+        "max_ms": 18.756
+      },
+      "headers_received_ttfb_proxy": {
+        "median_ms": 1.819,
+        "p95_ms": 2.061,
+        "max_ms": 18.478
+      },
+      "median_decoded_body_bytes": 2122.0,
+      "successful_requests_per_second": 170.35,
+      "server_cpu_seconds": 0.094,
+      "server_mean_cpu_percent_one_core": 26.62,
+      "server_peak_sampled_rss_mib": 117.5
+    },
+    {
+      "case": "dashboard_css",
+      "concurrency": 12,
+      "requests": 60,
+      "successful": 60,
+      "errors": 0,
+      "error_types": [],
+      "response": {
+        "median_ms": 19.966,
+        "p95_ms": 22.572,
+        "max_ms": 24.906
+      },
+      "headers_received_ttfb_proxy": {
+        "median_ms": 15.523,
+        "p95_ms": 18.012,
+        "max_ms": 20.679
+      },
+      "median_decoded_body_bytes": 2122.0,
+      "successful_requests_per_second": 200.79,
+      "server_cpu_seconds": 0.125,
+      "server_mean_cpu_percent_one_core": 41.83,
+      "server_peak_sampled_rss_mib": 118.8
+    },
+    {
+      "case": "dashboard_js",
+      "concurrency": 1,
+      "requests": 60,
+      "successful": 60,
+      "errors": 0,
+      "error_types": [],
+      "response": {
+        "median_ms": 2.077,
+        "p95_ms": 2.36,
+        "max_ms": 25.764
+      },
+      "headers_received_ttfb_proxy": {
+        "median_ms": 1.761,
+        "p95_ms": 1.969,
+        "max_ms": 25.408
+      },
+      "median_decoded_body_bytes": 1622.0,
+      "successful_requests_per_second": 170.86,
+      "server_cpu_seconds": 0.125,
+      "server_mean_cpu_percent_one_core": 35.6,
+      "server_peak_sampled_rss_mib": 119.37
+    },
+    {
+      "case": "dashboard_js",
+      "concurrency": 12,
+      "requests": 60,
+      "successful": 60,
+      "errors": 0,
+      "error_types": [],
+      "response": {
+        "median_ms": 19.663,
+        "p95_ms": 22.011,
+        "max_ms": 22.473
+      },
+      "headers_received_ttfb_proxy": {
+        "median_ms": 15.587,
+        "p95_ms": 17.655,
+        "max_ms": 19.526
+      },
+      "median_decoded_body_bytes": 1622.0,
+      "successful_requests_per_second": 195.35,
+      "server_cpu_seconds": 0.109,
+      "server_mean_cpu_percent_one_core": 35.61,
+      "server_peak_sampled_rss_mib": 120.12
+    }
+  ],
+  "limits": "Synthetic local single-worker HTTP tests; headers received is a TTFB proxy; dashboard HTML/layout/assets are not full browser rendering. CPU/RSS cover server process only. Warmed endpoints, not cold starts. Audit writes retained."
+}

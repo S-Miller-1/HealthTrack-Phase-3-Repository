@@ -14,7 +14,10 @@ dashboard = Dash(__name__, requests_pathname_prefix="/dashboard/",
 
 def empty_chart(title):
     fig = go.Figure()
-    fig.update_layout(title=title, template="plotly_white",
+    fig.update_layout(title=title, template="none",
+                      font=dict(color="#263238"),
+                      xaxis=dict(showgrid=True, gridcolor="#e5e7eb"),
+                      yaxis=dict(showgrid=True, gridcolor="#e5e7eb"),
                       margin=dict(l=35,r=15,t=50,b=40), height=280,
                       paper_bgcolor="#ffffff", plot_bgcolor="#ffffff")
     return fig
@@ -51,11 +54,11 @@ dashboard.layout = html.Div([
         html.Div([html.Span("Steps (latest day)"),html.Strong(id="steps", children="—"),html.Small("steps")],className="stat"),
         html.Div([html.Span("Active minutes"),html.Strong(id="minutes", children="—"),html.Small("minutes")],className="stat"),
     ], className="stats"),
-    html.Div([
-        dcc.Graph(id="pressure-graph", figure=empty_chart("Blood pressure trend"), config={"displayModeBar":False}),
-        dcc.Graph(id="pulse-graph", figure=empty_chart("Pulse trend"), config={"displayModeBar":False}),
-        dcc.Graph(id="activity-graph", figure=empty_chart("Daily steps"), config={"displayModeBar":False}),
-    ], className="charts"),
+    html.Div(
+        id="monitor-charts",
+        children=html.P("Sign in to view monitoring charts.", className="muted"),
+        className="charts"
+    ),
     html.Section([
         dcc.Store(id="risk-refresh"), dcc.Download(id="risk-download"),
         html.H2("Risk Assessment & History"),
@@ -79,21 +82,21 @@ dashboard.layout = html.Div([
     html.Footer("Training demonstration only. Thresholds are illustrative and are not medical advice.")
 ], className="page")
 
-@dashboard.callback(Output("auth","data"), Output("login-message","children"),
+@dashboard.callback(Output("auth","data"), Output("login-message","children"), Output("password","value"),
                     Input("login","n_clicks"), Input("logout","n_clicks"),
                     State("username","value"), State("password","value"),
                     prevent_initial_call=True)
 def login(login_clicks, logout_clicks, username, password):
     from dash import ctx
     if ctx.triggered_id == "logout":
-        return None, "Signed out."
+        return None, "Signed out.", ""
     with SessionLocal() as db:
         user = db.query(User).filter_by(username=username or "").first()
         if not user or not user.active or not password or not verify_password(password,user.password_hash):
-            return None, "Invalid username or password."
+            return None, "Invalid username or password.", ""
         if user.role == "admin":
-            return None, "Admin accounts cannot view patient charts."
-        return {"token":make_token(user)}, "Signed in. Choose a patient."
+            return None, "Admin accounts cannot view patient charts.", ""
+        return {"token":make_token(user)}, "Signed in. Choose a patient.", ""
 
 @dashboard.callback(Output("patient","options"), Output("patient","value"),
                     Input("auth","data"))
@@ -138,17 +141,21 @@ def poll(_tick, auth, patient_id):
 @dashboard.callback(Output("systolic","children"), Output("diastolic","children"),
                     Output("pulse","children"), Output("steps","children"),
                     Output("minutes","children"), Output("alert","children"),
-                    Output("alert","className"), Output("pressure-graph","figure"),
-                    Output("pulse-graph","figure"),Output("activity-graph","figure"),
+                    Output("alert","className"), Output("monitor-charts","children"),
                     Output("refreshed","children"),
                     Input("live-store","data"),Input("patient","value"),Input("auth","data"))
 def render(data, selected_patient, auth):
-    p = empty_chart("Blood pressure trend"); q = empty_chart("Pulse trend"); a = empty_chart("Daily steps")
     blank = ("—","—","—","—","—")
     if not auth or not data or data.get("patient_id") != selected_patient or data.get("error"):
         msg = (data.get("error") if data and data.get("error") else
                "Select a patient to begin. No measurements available yet.")
-        return (*blank,msg,"alert neutral",p,q,a,"")
+        return (*blank,msg,"alert neutral",
+                html.P("Monitoring charts are unavailable.", className="muted"),"")
+
+    p = empty_chart("Blood pressure trend")
+    q = empty_chart("Pulse trend")
+    a = empty_chart("Daily steps")
+
     readings = data["vitals"]; activities = data["activities"]; latest = data["latest"]
     if readings:
         xs=[v["measured_at"] for v in readings]
@@ -165,10 +172,16 @@ def render(data, selected_patient, auth):
             "warning":"Warning: the latest reading is outside the demonstration range.",
             "critical":"Critical demonstration alert: the latest reading is outside the severe threshold.",
             "unknown":"No vital-sign measurements recorded."}[severity]
+    charts = [
+        dcc.Graph(id="pressure-graph", figure=p, config={"displayModeBar": False}),
+        dcc.Graph(id="pulse-graph", figure=q, config={"displayModeBar": False}),
+        dcc.Graph(id="activity-graph", figure=a, config={"displayModeBar": False})
+    ]
+
     return (latest["systolic"] if latest else "—",latest["diastolic"] if latest else "—",
             latest["pulse"] if latest else "—",activity["steps"] if activity else "—",
             activity["active_minutes"] if activity else "—",status,
-            "alert "+severity,p,q,a,"Last checked: "+data["updated_at"])
+            "alert "+severity,charts,"Last checked: "+data["updated_at"])
 
 from dashboard.risk_callbacks import register_risk_callbacks
 register_risk_callbacks(dashboard)

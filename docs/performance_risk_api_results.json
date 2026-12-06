@@ -1,0 +1,38 @@
+{
+    "synthetic_assessments": 120,
+    "report_history_limit": 100,
+    "service_iterations_per_version": 300,
+    "api_requests_per_version": 120,
+    "equivalent_responses": true,
+    "unauthenticated_access_blocked": true,
+    "full_json_decodes_before": 100,
+    "full_json_decodes_after": 1,
+    "service": {
+        "before": {
+            "median_ms": 3.3265,
+            "p95_ms": 3.6299,
+            "average_ms": 3.758144
+        },
+        "after": {
+            "median_ms": 0.99315,
+            "p95_ms": 1.113,
+            "average_ms": 1.007286
+        },
+        "median_improvement_percent": 70.14,
+        "p95_improvement_percent": 69.34
+    },
+    "api": {
+        "before": {
+            "median_ms": 16.4121,
+            "p95_ms": 17.7864,
+            "average_ms": 16.980074
+        },
+        "after": {
+            "median_ms": 13.6344,
+            "p95_ms": 14.5014,
+            "average_ms": 13.874174
+        },
+        "median_improvement_percent": 16.92,
+        "p95_improvement_percent": 18.47
+    }
+}

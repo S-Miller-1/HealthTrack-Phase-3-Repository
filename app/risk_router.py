@@ -8,7 +8,7 @@ from .database import get_db
 from .models import User, Patient, AuditEvent
 from .security import current_user, require_patient_access
 from .risk_models import RiskAssessment
-from .risk_service import assess_patient, risk_history, snapshot
+from .risk_service import assess_patient, risk_history, snapshot, risk_report
 
 router=APIRouter(prefix='/patients/{patient_id}/risks',tags=['Risk assessments'])
 
@@ -57,16 +57,15 @@ def latest_risk(patient_id:int,db:Session=Depends(get_db),user:User=Depends(curr
 @router.get('/report')
 def report_json(patient_id:int,db:Session=Depends(get_db),user:User=Depends(current_user)):
     patient=protected(db,user,patient_id)
-    reports=risk_history(db,patient_id,limit=100)
+    reports=risk_report(db,patient_id,limit=100)
     if not reports:
         raise HTTPException(404,'No stored risk assessments')
     audit(db,user,'export')
     return {'header':{'project':'HealthTrack','report_type':'Risk Assessment',
                       'patient_id':patient_id,'patient_name':patient.full_name,
                       'status':'DEMONSTRATION ONLY — NOT FOR CLINICAL USE'},
-            'latest':reports[0],
-            'trend':[{'created_at':r['created_at'],'score':r['score'],'level':r['level']}
-                     for r in reversed(reports)],
+            'latest':reports['latest'],
+            'trend':reports['trend'],
             'notice':'All suggestions are system-generated. Human review is required.'}
 
 def csv_safe(value):

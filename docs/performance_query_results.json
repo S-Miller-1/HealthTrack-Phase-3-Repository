@@ -1,0 +1,19 @@
+{
+    "baseline_commit": "54a9299",
+    "iterations_per_version": 500,
+    "synthetic_vital_records": 5000,
+    "synthetic_activity_records": 500,
+    "equivalent_responses": true,
+    "before": {
+        "median_ms": 1.40205,
+        "p95_ms": 1.5166,
+        "average_ms": 1.454401
+    },
+    "after": {
+        "median_ms": 1.1836,
+        "p95_ms": 1.2905,
+        "average_ms": 1.197473
+    },
+    "median_improvement_percent": 15.58,
+    "p95_improvement_percent": 14.91
+}

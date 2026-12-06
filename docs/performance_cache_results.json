@@ -1,0 +1,15 @@
+{
+    "iterations": 10000,
+    "before_total_seconds": 1.042797,
+    "after_total_seconds": 0.063093,
+    "before_average_ms": 0.10428,
+    "after_average_ms": 0.006309,
+    "improvement_percent": 93.95,
+    "speedup": 16.53,
+    "cache_statistics": {
+        "hits": 10000,
+        "misses": 1,
+        "maxsize": 4,
+        "currsize": 1
+    }
+}

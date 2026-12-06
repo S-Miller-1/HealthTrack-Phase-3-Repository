@@ -1,6 +1,7 @@
 """Database adapter that leaves Phase 3 patients/vitals/activities unchanged."""
 from __future__ import annotations
 import json
+from sqlalchemy import case
 from sqlalchemy.orm import Session
 from .models import VitalSigns, ActivityData
 from .risk_models import RiskAssessment
@@ -47,3 +48,48 @@ def risk_history(db: Session,patient_id: int,limit: int=100) -> list[dict]:
     rows=(db.query(RiskAssessment).filter_by(patient_id=patient_id)
           .order_by(RiskAssessment.created_at.desc(),RiskAssessment.id.desc()).limit(limit).all())
     return [snapshot(row) for row in rows]
+
+
+
+def risk_report(db: Session, patient_id: int, limit: int = 100):
+    """Retrieve full details only for the latest assessment."""
+    latest_id = (
+        db.query(RiskAssessment.id)
+        .filter(RiskAssessment.patient_id == patient_id)
+        .order_by(RiskAssessment.created_at.desc(), RiskAssessment.id.desc())
+        .limit(1)
+        .correlate(None)
+        .scalar_subquery()
+    )
+
+    rows = (
+        db.query(
+            RiskAssessment.id,
+            RiskAssessment.created_at,
+            RiskAssessment.score,
+            RiskAssessment.level,
+            case(
+                (RiskAssessment.id == latest_id, RiskAssessment.result_json),
+                else_=None
+            ).label("result_json")
+        )
+        .filter(RiskAssessment.patient_id == patient_id)
+        .order_by(RiskAssessment.created_at.desc(), RiskAssessment.id.desc())
+        .limit(limit)
+        .all()
+    )
+
+    if not rows:
+        return None
+
+    latest = snapshot(rows[0])
+    trend = [
+        {
+            "created_at": row.created_at.isoformat(),
+            "score": row.score,
+            "level": row.level
+        }
+        for row in reversed(rows)
+    ]
+
+    return {"latest": latest, "trend": trend}
