@@ -1,2 +1,27 @@
 # Maintenance guide
-Before changes, stop the service, copy the SQLite database and record the Git commit and Alembic revision. Keep backups access-restricted and test restoring to a separate location. Update dependencies in a separate branch and virtual environment; run pip check and pytest before deployment. For schema changes, update models and create an Alembic revision (python -m alembic revision --autogenerate -m "description"), inspect the generated operations and test upgrades on disposable data before python -m alembic upgrade head. Use python -m alembic current and heads to diagnose revision mismatch; never stamp over an unexplained mismatch. Restore backup for destructive rollback. Check /health and server logs; use X-Correlation-ID for request investigation, without logging chart data or credentials. For 401 renew login; for 403 check role, assignment and consent; for 409 check duplicate records or alert state; for missing tables run migrations; for dashboard refresh check WebSocket connectivity and polling fallback. Track latency percentiles, error rates, CPU, memory and database size; run python -m scripts.performance_check on disposable data. Its results are microbenchmarks, not production load tests. Review risk model version and synthetic validation before any replacement. Clinical deployment requires independent security, privacy and clinical validation.
+
+Stop the server before updating. Back up the database, record the commit and migration revision, and test recovery separately.
+
+## Updates
+Use a separate branch and virtual environment. Update dependencies or replace components, run pip check and pytest, and review results before deployment. Version and validate replacement risk models.
+
+## Database changes
+Update SQLAlchemy models, then run:
+```sh
+python -m alembic revision --autogenerate -m "description"
+python -m alembic current
+python -m alembic heads
+python -m alembic upgrade head
+```
+Review the generated migration and test it on disposable data before upgrading the main database. Restore a backup if a destructive change fails.
+
+## Troubleshooting and monitoring
+| Problem | Check |
+|---|---|
+| 401 | Renew login |
+| 403 | Role, assignment and consent |
+| 409 | Duplicate record or alert state |
+| Missing tables | Database URL and migration revision |
+| Stale dashboard | WebSocket and polling fallback |
+
+Check /health and server logs. Use X-Correlation-ID without logging chart data or credentials. Track latency, errors, CPU, memory and database size. Run python -m scripts.performance_check on fictional data. Local benchmarks do not establish production capacity.

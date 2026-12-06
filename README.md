@@ -39,7 +39,7 @@ Run `deployment/validate.ps1` in a separate PowerShell session. The final Window
 
 ## Final documents
 
-- [Technical report](docs/Shawn_Miller_HealthTrack_Final_Technical_Report.pdf)
+- Technical report: temporarily withheld for review.
 - [Deployment guide](docs/Final_Deployment_Guide.md)
 - [Maintenance guide](docs/Final_Maintenance_Guide.md)
 - [Handover guide](docs/Final_Handover_Guide.md)

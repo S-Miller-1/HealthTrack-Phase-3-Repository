@@ -9,7 +9,7 @@ https://github.com/S-Miller-1/HealthTrack-Phase-3-Repository
 | Required deliverable | Location |
 |---|---|
 | Complete implementation | Repository source and tests |
-| Final technical report (PDF) | docs/Shawn_Miller_HealthTrack_Final_Technical_Report.pdf |
+| Final technical report (PDF) | Pending return after review |
 | Deployment package | Source archive with deployment scripts, requirements and configuration example |
 | System documentation | docs/Final_Deployment_Guide.md, Final_Maintenance_Guide.md, Final_Handover_Guide.md |
 | Test results and analysis | docs/Final_Testing_Results.md, Final_Performance_Report.md, final-test-results-local.xml and evidence/ |
