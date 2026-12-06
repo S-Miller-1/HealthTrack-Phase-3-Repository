@@ -1,16 +1,28 @@
-# Final verification record
+# Final testing results
 
-## Automated regression, December 5, 2026
-Windows 11, Python 3.12.10, pytest 9.2.0: **66 passed, 3 warnings in 51.02 seconds**. All four migrations applied to a fresh database; dashboard root and layout returned HTTP 200. Evidence: `final-test-results-local.xml` and `../evidence/final_acceptance/08_regression_tests.png`. This is the integrated performance branch before the final logout cleanup. Earlier Windows run: 54 passed in 47.34 seconds; earlier Linux run: 54 passed in 13.95 seconds. Earlier 94% coverage applies only to the original 33-test suite. No new coverage percentage is claimed.
+## Automated tests
 
-## Observed acceptance testing (pre-performance merge)
+December 5, 2026 | Windows, Python 3.12.10
+
+- 66 passed, 0 failed, 3 dependency warnings in 49.49 seconds.
+- All four migrations passed on a fresh SQLite database.
+- Dashboard root and layout returned HTTP 200.
+- GitHub Actions passed for implementation commit `cd78451`.
+
+The suite covers database integrity, authentication, authorization, API behavior, WebSockets, alerts, risk assessment, reporting and performance. See [JUnit results](final-test-results-local.xml). Earlier 94% coverage applies only to the original 33-test suite.
+
+## Manual acceptance
+
 | Scenario | Result | Evidence |
 |---|---|---|
-| Nurse login, patient selection, charts, connected socket | Pass | 01_dashboard.png |
-| New fictional reading, critical banner, risk score and alert | Pass | 02_critical_alert.png |
-| Acknowledge, escalate, resolve | Pass | 03–05 screenshots |
-| Risk assessment and CSV download | Pass | 09_risk_export.csv |
-| Logout clears patient data and disconnects socket | Pass with minor UI issue | 06_logout.png |
-| Restart preserves readings, history and both alert states | Pass | 07_restart_persistence.png |
+| Nurse login, patient selection, charts and socket | Passed | 01_dashboard.png |
+| Fictional reading creates critical alert and risk update | Passed | 02_critical_alert.png |
+| Acknowledge, escalate and resolve | Passed | 03–05 screenshots |
+| Generate assessment and export CSV | Passed | 09_risk_export.csv |
+| Logout clears chart data and disconnects socket | Passed | 06_logout.png |
+| Restart retains readings, risk history and alert states | Passed | 07_restart_persistence.png |
+| Final logout cleanup clears password and stale message | Passed | Follow-up browser check, December 5 |
 
-Evidence files are under `evidence/final_acceptance/`. Logout retained a masked password and stale assessment message; source cleanup clears both. The cleanup and integrated browser workflows require a fresh local validation and focused browser retest. Role denial and consent checks passed automated tests; no independent human clinical acceptance is claimed. Manual administrator and consent-revocation scenarios were not separately observed. All measurements are fictional.
+The screenshots and CSV are in `evidence/final_acceptance/`. Most manual scenarios preceded the performance merge; the final logout check followed it. The final integrated build passed automated regression and dashboard smoke tests. Role denial and consent checks passed automated tests but were not separately observed in a manual browser session. No clinical acceptance or validation is claimed.
+
+Earlier integrated regression: 66 passed in 51.02 seconds. Earlier Windows run: 54 passed in 47.34 seconds. All data used was fictional.

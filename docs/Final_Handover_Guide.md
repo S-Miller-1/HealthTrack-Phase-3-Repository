@@ -1,2 +1,20 @@
 # Handover guide
-Author: Shawn Miller, University of the Cumberlands, MSCS-699-B01. Instructor: Michael Solomon. HealthTrack is an educational outpatient hypertension monitoring prototype. Repository: https://github.com/S-Miller-1/HealthTrack-Phase-3-Repository. Consult README, deployment and maintenance guides, API documentation and existing risk validation materials. Mock administrator: demo_admin / Demo-admin-ChangeMe!; other roles use the documented demo pattern. Never reuse these accounts outside local training. Admin manages enrollment; assigned staff and patients access authorized charts. Known limitations: synthetic model, no validated devices, no clinical approval, local SQLite, no production identity provider/MFA, no external notification delivery, no automated escalation, no historical alert backfill, no production retention or independent security assessment. Next steps: validate dashboard workflows in a browser, obtain actual acceptance feedback, add operational monitoring and backup recovery tests, replace demo identity and storage, and conduct formal privacy and clinical review before considering real data. Contact through course communication or repository issues; do not post patient data.
+
+Author: Shawn Miller | MSCS-699-B01 | University of the Cumberlands  
+Instructor: Michael Solomon
+
+HealthTrack monitors fictional vital signs and activity data, generates risk assessments and supports alert management. Start with the README and deployment guide.
+
+## Demo access
+
+Administrator: `demo_admin` / `Demo-admin-ChangeMe!`. Admins manage enrollment; assigned staff and patients access authorized charts. Never reuse demo credentials outside local testing.
+
+## Current status
+
+The final Windows regression passed 66 tests. Manual checks verified dashboard operation, alert transitions, CSV reporting, logout and persistence. The latest implementation passed GitHub Actions.
+
+## Limits and next steps
+
+The model is synthetic and not clinically validated. The prototype uses SQLite and local authentication. It lacks validated devices, external notifications, automatic escalation, production retention controls and independent security review. Before real-world use, improve identity management, backup recovery, monitoring and privacy safeguards, and obtain clinical validation.
+
+For project questions, use course communication or repository issues. Do not post patient data.
